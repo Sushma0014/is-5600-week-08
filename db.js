@@ -1,12 +1,11 @@
-// db.js
-const mongoose = require('mongoose')
+const mongoose = require('mongoose');
 
-mongoose.connect(
-  process.env.MONGODB_URI || 'mongodb://root:example@db:27017/?authSource=admin',
-  {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-  }
-);
+const uri =
+  process.env.MONGODB_URI ||
+  "mongodb+srv://kancharlasushma2000_db_user:Sushma1234@cluster0.gqzbhxc.mongodb.net/lab8?retryWrites=true&w=majority";
 
-module.exports = mongoose
+mongoose.connect(uri)
+  .then(() => console.log("✅ Connected to MongoDB Atlas"))
+  .catch(err => console.error("❌ MongoDB connection error:", err));
+
+module.exports = mongoose;

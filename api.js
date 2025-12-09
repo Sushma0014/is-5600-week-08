@@ -51,27 +51,28 @@ async function getProduct(req, res, next) {
  * @param {object} res 
  */
 async function createProduct(req, res) {
-  console.log('request body:', req.body)
-  res.json(req.body)
+  try {
+    console.log("Create Product Body:", req.body);
+
+    const product = await Products.create(req.body);   // <-- SAVE TO MONGODB
+
+    res.json(product);
+  } catch (err) {
+    console.error(err);
+    res.status(400).json({ error: err.message });
+  }
 }
 
-/**
- * Edit a product
- * @param {object} req
- * @param {object} res
- * @param {function} next
- */
 async function editProduct(req, res, next) {
-  console.log(req.body)
-  res.json(req.body)
+  try {
+    const updated = await Products.edit(req.params.id, req.body);
+    res.json(updated);
+  } catch (err) {
+    console.error(err);
+    res.status(400).json({ error: err.message });
+  }
 }
 
-/**
- * Delete a product
- * @param {*} req 
- * @param {*} res 
- * @param {*} next 
- */
 async function deleteProduct(req, res, next) {
   res.json({ success: true })
 }
